@@ -1488,3 +1488,25 @@ With a current target range of `400–440 mg/l` calcium, a previous value of `44
 - Sensor entities for ICP parameters.
 - A report/status sensor intended as the data source for the future custom dashboard card.
 - Import of additional PDFs through the integration options flow.
+
+## 1.0.1 - Bugfix Release
+
+### Fixed
+
+- Fixed automatic provider detection for the new Fauna Marin Reef ICP PDF layout.
+- Added support for multi-page Fauna Marin reports.
+- Improved parsing of sulfate, silicate and calculated total phosphate.
+- Added support for updated laboratory reference ranges and maximum limits.
+- Fixed aquarium volume extraction from the updated report layout.
+- Added extraction of dosing recommendations from the separate dosing summary page.
+
+### Compatibility
+
+- Retained support for the previous Fauna Marin PDF layout.
+- Existing analyte identifiers remain unchanged.
+- Other ICP provider parsers remain unchanged.
+
+### Technical
+
+- Bumped the Reef ICP integration version to **1.0.1**.
+- 
