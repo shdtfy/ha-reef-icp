@@ -1,3 +1,54 @@
+1.0.2 - Fauna Marin Parser Overhaul
+
+Fixed
+
+- Fixed incorrect parsing of the new multi-page Fauna Marin Reef ICP Total PDF format.
+- Fixed aquarium water and RO/DI water measurements being assigned to the same categories.
+- Fixed duplicate measurement identifiers and conflicting measurement values.
+- Fixed missing alkalinity, salinity, pH, nitrate and nitrite measurements.
+- Fixed incorrect assignment of laboratory dosing recommendations to RO/DI water measurements.
+- Fixed recognition of chloride, fluoride, sulfate and phosphate measurements.
+
+Added
+
+- Added dedicated parsing support for the five-page Fauna Marin Reef ICP Total report layout.
+- Added support for physical and chemical water parameters, including conductivity, density, relative density, CO₂ and acid-binding capacity.
+- Added separate handling of orthophosphate, calculated total phosphate and total phosphorus.
+- Added extraction of laboratory analysis ID, ion balance, booked upgrades and plausibility-check results.
+- Added extraction of laboratory element ratios and salinity-normalized values.
+- Added extraction of dosing priorities, daily dosing amounts and dosing periods.
+- Added explicit handling of parameters that were not measured or were below the detection limit.
+
+Improved
+
+- Improved measurement identification and unit normalization.
+- Improved handling of laboratory reference ranges and maximum limits.
+- Improved separation of aquarium and RO/DI water data.
+- Added validation of essential measurements to prevent incomplete Total reports from being silently imported.
+
+Compatibility
+
+- Retained the existing legacy Fauna Marin parser.
+- Preserved existing canonical measurement identifiers and the report schema.
+- Oceamo, ATI, TRITON and Tropic Marin parser implementations remain unchanged.
+
+Validation
+
+- Validated parser output against a five-page Fauna Marin Reef ICP Total report.
+- Extracted 103 unique measurement entries, including 39 separate RO/DI water entries.
+- Extracted 18 laboratory element ratios and 24 dosing summary entries.
+- Verified correct assignment of all 12 active laboratory recommendations.
+- Full Home Assistant integration and frontend validation are pending.
+
+Important
+
+Previously imported affected Fauna Marin reports should be removed and re-imported after updating Reef ICP.
+
+Technical
+
+- Reworked Fauna Marin report handling in "parser.py".
+- Preserved the existing "parser_core.py".
+- Target integration version: 1.0.2.
 ## 1.0.1 - Bugfix Release
 
 ### Fixed
